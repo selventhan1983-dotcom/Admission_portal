@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRM TRP College Admission</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5f9;color:#172554
+}
+header{
+ background:#102b50;color:white;
+ padding:25px;text-align:center
+}
+header h1{margin:5px;font-size:25px}
+nav{
+ background:#173d69;padding:12px;
+ text-align:center
+}
+nav button{
+ background:white;color:#173d69;
+ border:0;padding:10px 18px;
+ margin:4px;border-radius:5px;
+ cursor:pointer;font-weight:bold
+}
+.container{
+ max-width:850px;margin:25px auto;
+ background:white;padding:25px;
+ border-radius:12px;
+ box-shadow:0 3px 15px #0001
+}
+h2{color:#173d69}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px
+}
+label{font-weight:bold;font-size:14px}
+input,select,textarea{
+ width:100%;padding:11px;
+ margin-top:7px;margin-bottom:15px;
+ border:1px solid #cbd5e1;
+ border-radius:5px
+}
+textarea{height:75px}
+.mainbtn{
+ background:#174a80;color:white;
+ border:0;padding:12px 20px;
+ border-radius:5px;cursor:pointer;
+ font-weight:bold
+}
+.danger{background:#dc2626;color:white}
+.success{background:#15803d;color:white}
+.hidden{display:none}
+.card{
+ background:#eaf2ff;padding:15px;
+ border-radius:8px;margin:10px 0
+}
+table{
+ width:100%;border-collapse:collapse;
+ min-width:650px
+}
+th,td{
+ border:1px solid #ddd;
+ padding:10px;text-align:left
+}
+th{background:#173d69;color:white}
+.tablewrap{overflow-x:auto}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px
+}
+.stat{
+ background:#eaf2ff;padding:15px;
+ border-radius:8px;text-align:center
+}
+footer{
+ background:#102b50;color:white;
+ padding:20px;text-align:center
+}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ .container{margin:12px;padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SRM TRP ENGINEERING COLLEGE</h1>
+<p>TRICHY | TAMIL NADU</p>
+<h3>ONLINE ADMISSION PORTAL</h3>
+</header>
+
+<nav>
+<button onclick="showPage('admission')">Admission Form</button>
+<button onclick="showPage('admin')">Admin Login</button>
+</nav>
+
+<!-- ADMISSION FORM -->
+
+<div class="container" id="admission">
+<h2>Student Admission Application</h2>
+<p>Fill in your details carefully.</p>
+
+<form id="admissionForm">
+
+<div class="grid">
+<div>
+<label>Student Name</label>
+<input name="name" required>
+</div>
+
+<div>
+<label>Date of Birth</label>
+<input type="date" name="dob" required>
+</div>
+
+<div>
+<label>Gender</label>
+<select name="gender" required>
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Mobile Number</label>
+<input name="phone" type="tel"
+pattern="[0-9]{10}" required>
+</div>
+
+<div>
+<label>Email Address</label>
+<input name="email" type="email" required>
+</div>
+
+<div>
+<label>12th Registration Number</label>
+<input name="regno" required>
+</div>
+
+<div>
+<label>12th Marks</label>
+<input name="marks" type="number"
+min="0" max="600" required>
+</div>
+
+<div>
+<label>10th Marks</label>
+<input name="tenth" type="number"
+min="0" max="500" required>
+</div>
+
+<div>
+<label>Select Department</label>
+<select name="course" required>
+<option value="">Choose Course</option>
+<option>Artificial Intelligence and Data Science</option>
+<option>Computer Science and Engineering</option>
+<option>Information Technology</option>
+<option>Electronics and Communication Engineering</option>
+<option>Electrical and Electronics Engineering</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+</select>
+</div>
+
+<div>
+<label>Admission Type</label>
+<select name="type" required>
+<option value="">Select</option>
+<option>Regular</option>
+<option>Lateral Entry</option>
+</select>
+</div>
+</div>
+
+<label>Full Address</label>
+<textarea name="address" required></textarea>
+
+<label>Upload Student Photo</label>
+<input type="file" name="photo"
+accept="image/*">
+
+<button class="mainbtn" type="submit">
+Submit Application
+</button>
+
+</form>
+
+<div id="result" class="card hidden"></div>
+</div>
+
+<!-- ADMIN LOGIN -->
+
+<div class="container hidden" id="admin">
+<h2>Administrator Login</h2>
+
+<label>Username</label>
+<input id="username" placeholder="Admin username">
+
+<label>Password</label>
+<input id="password" type="password"
+placeholder="Admin password">
+
+<button class="mainbtn" onclick="login()">
+Login
+</button>
+
+<p id="loginMsg"></p>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+
+<div class="container hidden" id="dashboard">
+
+<h2>Admin Dashboard</h2>
+
+<div class="stats">
+<div class="stat">
+<h2 id="total">0</h2>
+<p>Total Applications</p>
+</div>
+<div class="stat">
+<h2 id="approved">0</h2>
+<p>Approved</p>
+</div>
+<div class="stat">
+<h2 id="pending">0</h2>
+<p>Pending</p>
+</div>
+</div>
+
+<br>
+
+<input id="search"
+placeholder="Search student name..."
+oninput="displayData()">
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Phone</th>
+<th>Course</th>
+<th>Marks</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="studentList"></tbody>
+</table>
+</div>
+
+<br>
+
+<button class="mainbtn" onclick="exportCSV()">
+Download CSV
+</button>
+
+<button class="mainbtn danger" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<footer>
+<p>SRM TRP Engineering College | Trichy</p>
+<p>Online Admission Management System</p>
+</footer>
+
+<script>
+
+// DEMO ADMIN CREDENTIALS
+const ADMIN_USER="admin";
+const ADMIN_PASS="SRM@123";
+
+// PAGE CONTROL
+function showPage(page){
+ document.getElementById("admission").classList.add("hidden");
+ document.getElementById("admin").classList.add("hidden");
+ document.getElementById("dashboard").classList.add("hidden");
+
+ document.getElementById(page).classList.remove("hidden");
+}
+
+// STORAGE
+function getData(){
+ return JSON.parse(localStorage.getItem("applications")||"[]");
+}
+
+function saveData(data){
+ localStorage.setItem("applications",JSON.stringify(data));
+}
+
+// APPLICATION SUBMISSION
+document.getElementById("admissionForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const form=new FormData(this);
+ const data=Object.fromEntries(form.entries());
+
+ const applications=getData();
+
+ data.id="SRM"+Date.now();
+ data.status="Pending";
+ data.date=new Date().toLocaleDateString();
+
+ applications.push(data);
+ saveData(applications);
+
+ const result=document.getElementById("result");
+ result.classList.remove("hidden");
+ result.innerHTML=
+ "<h3>Application Submitted Successfully!</h3>"+
+ "<p>Application ID: <b>"+data.id+"</b></p>"+
+ "<p>Please save your application ID.</p>";
+
+ this.reset();
+});
+
+// ADMIN LOGIN
+function login(){
+
+ const user=document.getElementById("username").value;
+ const pass=document.getElementById("password").value;
+
+ if(user===ADMIN_USER && pass===ADMIN_PASS){
+
+ sessionStorage.setItem("adminLogin","true");
+ showPage("dashboard");
+ displayData();
+
+ }else{
+ document.getElementById("loginMsg").innerText=
+ "Invalid username or password";
+ }
+}
+
+// DISPLAY APPLICATIONS
+function displayData(){
+
+ const applications=getData();
+ const search=document.getElementById("search").value.toLowerCase();
+
+ document.getElementById("total").innerText=applications.length;
+
+ document.getElementById("approved").innerText=
+ applications.filter(a=>a.status==="Approved").length;
+
+ document.getElementById("pending").innerText=
+ applications.filter(a=>a.status==="Pending").length;
+
+ const list=document.getElementById("studentList");
+ list.innerHTML="";
+
+ applications.filter(a=>a.name.toLowerCase().includes(search))
+ .forEach(a=>{
+
+ const tr=document.createElement("tr");
+
+ const values=[
+ a.id,a.name,a.phone,a.course,a.marks,a.status
+ ];
+
+ values.forEach(value=>{
+ const td=document.createElement("td");
+ td.textContent=value||"";
+ tr.appendChild(td);
+ });
+
+ const actions=document.createElement("td");
+
+ const approve=document.createElement("button");
+ approve.textContent="Approve";
+ approve.className="success";
+ approve.onclick=()=>updateStatus(a.id,"Approved");
+
+ const reject=document.createElement("button");
+ reject.textContent="Reject";
+ reject.className="danger";
+ reject.onclick=()=>updateStatus(a.id,"Rejected");
+
+ const edit=document.createElement("button");
+ edit.textContent="Edit";
+ edit.onclick=()=>editStudent(a.id);
+
+ const del=document.createElement("button");
+ del.textContent="Delete";
+ del.className="danger";
+ del.onclick=()=>deleteStudent(a.id);
+
+ [approve,reject,edit,del].forEach(b=>{
+ b.style.margin="3px";
+ b.style.padding="7px";
+ actions.appendChild(b);
+ });
+
+ tr.appendChild(actions);
+ list.appendChild(tr);
+ });
+}
+
+// STATUS UPDATE
+function updateStatus(id,status){
+ const data=getData();
+ const student=data.find(a=>a.id===id);
+ if(student)student.status=status;
+ saveData(data);
+ displayData();
+}
+
+// EDIT STUDENT
+function editStudent(id){
+
+ const data=getData();
+ const student=data.find(a=>a.id===id);
+
+ if(!student)return;
+
+ const name=prompt("Student Name",student.name);
+ if(name===null)return;
+
+ const phone=prompt("Mobile Number",student.phone);
+ if(phone===null)return;
+
+ const marks=prompt("12th Marks",student.marks);
+ if(marks===null)return;
+
+ student.name=name;
+ student.phone=phone;
+ student.marks=marks;
+
+ saveData(data);
+ displayData();
+}
+
+// DELETE STUDENT
+function deleteStudent(id){
+
+ if(!confirm("Delete this application?"))return;
+
+ const data=getData().filter(a=>a.id!==id);
+ saveData(data);
+ displayData();
+}
+
+// EXPORT CSV
+function exportCSV(){
+
+ const data=getData();
+
+ if(!data.length){
+ alert("No applications available");
+ return;
+ }
+
+ const columns=[
+ "id","name","dob","gender","phone",
+ "email","regno","marks","tenth",
+ "course","type","address","status","date"
+ ];
+
+ const csv=[
+ columns.join(","),
+ ...data.map(a=>columns.map(k=>
+ '"'+String(a[k]||"").replace(/"/g,'""')+'"'
+ ).join(","))
+ ].join("\n");
+
+ const blob=new Blob([csv],{type:"text/csv"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+
+ link.href=url;
+ link.download="SRM_Admissions.csv";
+ link.click();
+
+ URL.revokeObjectURL(url);
+}
+
+// LOGOUT
+function logout(){
+ sessionStorage.removeItem("adminLogin");
+ showPage("admission");
+}
+
+// INITIAL PAGE
+showPage("admission");
+
+</script>
+</body>
+</html>
